@@ -724,7 +724,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite-logo.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite-logo.jpg',mbda:'mbda-logo.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -1068,7 +1068,7 @@ const I={
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
  marguerite:{cat:'pro',clair:1,wide:'marguerite-logo-large.jpg',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
   x:'Pour sa 2e année de BTS communication, Clément souhaite faire une alternance afin de perfectionner ses connaissances. L’association Marguerite d’Anjou lui offre alors l’opportunité d’être chargé de communication…',a:'Marguerite d’Anjou, François Marescaux'},
- mbda:{cat:'pro',t:'Alternant MBDA',s:'En alternance chez MBDA',d:'Édition 2020-2022',m:['Édition','2020-2022','2 ans'],g:G.slate,p:1,
+ mbda:{cat:'pro',clair:1,wide:'mbda-logo-large.jpg',t:'Alternant MBDA',s:'En alternance chez MBDA',d:'Édition 2020-2022',m:['Édition','2020-2022','2 ans'],g:G.slate,p:1,
   x:'En 2020, après son bac, Clément est embauché chez MBDA comme alternant contrôleur qualité. Son alternance dure 2 ans, dans le cadre de ses études de génie mécanique et productique, avant de se réorienter vers la communication…',a:'MBDA, Guillaume Kerdoncuff'},
  otacos:{cat:'projet',doc:1,vids:[['ot_long','Film — La salle de sport (version longue, 30 s)'],['ot_court','Film — La salle de sport (version courte, 15 s)']],t:'O’Tacos — L’anti-âge du fast-food',s:'Recommandation pour O’Tacos avec l’agence Cremy',d:'Master',m:['Recommandation','Agence Cremy','Master'],g:"url('img/pj/ot_tacos.jpg') center/cover no-repeat, #f2f2f2",p:1,cta:'Découvrir',
   gal:['ot_tacos.jpg','ot_prank.jpg'],
@@ -1141,13 +1141,6 @@ const ART={
   <path d="M-10 60 C40 40 90 90 140 120 C190 150 250 150 300 140" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".5"/>
   <path d="M300 118 C296 150 290 170 282 200" stroke="#2f6b2a" stroke-width="4" fill="none"/>
   <g filter="url(#sh)">${p}<circle cx="300" cy="92" r="15" fill="#f2b705"/><circle cx="296" cy="88" r="5" fill="#ffd95a"/></g>`)},
- esplanade:()=>{seed=3;let c='';const col=['#ff0a54','#ffd23f','#4f8bff','#3ddc84','#ffffff','#ff7a45'];for(let i=0;i<60;i++)c+=`<rect x="${(rnd()*400).toFixed(0)}" y="${(rnd()*170).toFixed(0)}" width="${(3+rnd()*5).toFixed(1)}" height="${(6+rnd()*6).toFixed(1)}" fill="${col[i%6]}" transform="rotate(${(rnd()*180).toFixed(0)} 200 100)" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;
-  return svg(`<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140630"/><stop offset="1" stop-color="#4a1670"/></linearGradient><linearGradient id="l" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs>
-  <rect width="400" height="225" fill="url(#n)"/>
-  <polygon points="60,225 0,0 70,0" fill="url(#l)" opacity=".7"/><polygon points="340,225 330,0 400,0" fill="url(#l)" opacity=".7"/><polygon points="200,225 160,0 240,0" fill="url(#l)" opacity=".35"/>
-  ${c}
-  <text x="268" y="128" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="112" fill="url(#g)" stroke="#fff6" stroke-width="2">50</text>
-  <rect x="0" y="196" width="400" height="29" fill="#0b0318"/><rect x="0" y="194" width="400" height="3" fill="#ff0a54" opacity=".8"/>`)},
  mbda:()=>{let grid='';for(let x=0;x<=400;x+=20)grid+=`<path d="M${x} 0V225" stroke="#9fd0ff" stroke-opacity="${x%100?.08:.2}"/>`;for(let y=0;y<=225;y+=20)grid+=`<path d="M0 ${y}H400" stroke="#9fd0ff" stroke-opacity="${y%100?.08:.2}"/>`;
   const cx=270,cy=104,R=62,r=52,n=14;let pts=[];for(let i=0;i<n*4;i++){const a=i/(n*4)*Math.PI*2,rad=(i%4<2)?R:r;pts.push((cx+rad*Math.cos(a)).toFixed(1)+','+(cy+rad*Math.sin(a)).toFixed(1))}
   return svg(`<rect width="400" height="225" fill="#0c2846"/>${grid}
@@ -1156,7 +1149,7 @@ const ART={
   <path d="M${cx-62} 192H${cx+62}M${cx-62} 186V198M${cx+62} 186V198" stroke="#9fd0ff" stroke-width="1.4"/><text x="${cx}" y="186" text-anchor="middle" font-family="monospace" font-size="11" fill="#9fd0ff">Ø 124 ±0.02</text>
   <g stroke="#e8f4ff" stroke-width="2" fill="none" transform="translate(36 40)"><path d="M0 0H86V12H24V120H0Z"/><path d="M40 12V44H30V12"/><path d="M8 20H18M8 34H18M8 48H18M8 62H18M8 76H18M8 90H18"/></g>`)}
 };
-for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee','marguerite'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
+for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee','marguerite','mbda'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
 for(const k in I){if(I[k].cat==='projet'&&String(I[k].g).includes('url('))I[k].art=1}
 for(const k of []){I[k].g=`url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(ART[k]())}') center/cover no-repeat, #111`;I[k].art=1}
 }
