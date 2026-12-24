@@ -535,6 +535,35 @@ nav{right:87px!important}
 .vseek i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
 .vid figcaption{margin-top:7px;font-size:13px;color:#a1a1a6}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ——— Apps : tuiles plates, sans halo ——— */
+.apps{gap:8px!important}
+.app2{background:#242426!important;border-radius:5px!important;box-shadow:none!important;border:0!important;aspect-ratio:4/3;justify-content:center;gap:5px!important;padding:8px 6px!important}
+.app2::before,.app2::after{display:none!important}
+.app2 b{font:800 15px/1.1 Archivo,Inter,sans-serif!important;color:#fff}
+.app2 small{font-size:11px!important;color:#a0a0a6!important}
+/* ——— TV : onglets soulignés ——— */
+.seg{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0 16px;padding:0;gap:24px;border-radius:0!important}
+.seg::before,.seg::after{display:none!important}
+#dtabs button,#dtabs button.on{color:#9a9aa0;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;animation:none!important;text-shadow:none}
+#dtabs button{height:34px!important;margin:4px 0}
+#dtabs button.on{color:#fff!important;box-shadow:inset 0 -3px 0 var(--acc)!important}
+#dtabs .ind{display:none!important}
+#dtabs{gap:24px!important;margin:0 16px!important;padding:0!important}
+.li .mini.sk{background:#242426}.li .mini.sk b{display:block!important;font-size:13px;padding:0 10px}
+.seg button{border-radius:0;font:900 italic 16px/1 Archivo,sans-serif;text-transform:uppercase;color:#9a9aa0!important}
+.seg .ind{top:auto;bottom:2px;height:3px;border-radius:0;background:var(--acc)!important;box-shadow:none!important}
+.seg .ind::before,.seg .ind::after{display:none!important}
+#direct .body{padding-top:124px}
+/* ——— Listes : grandes vignettes ——— */
+.list{background:none;border-radius:0;overflow:visible;display:grid;gap:8px}
+.li,.multi{grid-template-columns:minmax(0,48%) minmax(0,1fr) 16px;gap:14px;padding:0}
+.multi{grid-template-columns:minmax(0,48%) minmax(0,1fr);font-size:16px;font-weight:500}
+.li+.li::before,.li+.multi::before,.multi+.li::before{display:none}
+.li .mini,.multi .mini{height:auto;aspect-ratio:16/9;border-radius:4px}
+.multi .mini{background:#2a2d34}.multi .mini svg{width:42%;height:auto}
+.li strong{font-size:15.5px;font-weight:500;line-height:1.28;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.li small{display:block;font-size:13.5px;margin-top:3px}
+.li .bar{height:4px}
 </style>
 </head>
 <body>
@@ -987,7 +1016,9 @@ const EN={
  "Copie impossible ici": "Copying isn’t possible here",
  "Visuels du projet à venir": "Project visuals coming soon",
  "Télécharger mon CV (PDF)": "Download my CV (PDF)",
- "Téléchargement du CV…": "Downloading CV…"
+ "Téléchargement du CV…": "Downloading CV…",
+ "Pro": "Work",
+ "Tout": "All"
 };
 let lang='fr';
 {
@@ -1168,7 +1199,7 @@ const saveFavs=()=>{try{localStorage.setItem('cvfavs',JSON.stringify(favs))}catc
 
 const skcard=(id,i)=>{const o=I[id];return `<button class="card skc" data-item="${id}" style="animation-delay:${i*.07}s"><div class="thumb" style="--g:${o.g}"><b class="sktt">${esc(o.t)}</b><span class="wm"><i>my</i>CV+</span></div></button>`};
 const card=(id,i)=>{const o=I[id];return `<button class="card" data-item="${id}" style="animation-delay:${i*.07}s"><div class="thumb${o.art?' art':''}" style="--g:${o.g}"><span class="disp">${esc(o.t)}</span></div></button>`};
-const li=(id,i)=>{const o=I[id];return `<button class="li" data-item="${id}" style="animation-delay:${i*.06}s"><div class="mini" style="--g:${o.g}"><b>${esc(o.t)}</b><i class="bar" data-p="${o.p}"></i></div><div><strong>${esc(o.s)}</strong><small>${esc(o.d)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7"/></svg></button>`};
+const li=(id,i)=>{const o=I[id];return `<button class="li" data-item="${id}" style="animation-delay:${i*.06}s"><div class="mini${o.cat==='skill'?' sk':''}" style="--g:${o.g}"><b>${esc(o.t)}</b><i class="bar" data-p="${o.p}"></i></div><div><strong>${esc(o.s)}</strong><small>${esc(o.d)}</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7"/></svg></button>`};
 const multi=l=>`<div class="multi"><div class="mini"><svg width="40" height="26" viewBox="0 0 40 26" fill="#777"><rect width="19" height="12" rx="2"/><rect x="21" width="19" height="12" rx="2"/><rect y="14" width="19" height="12" rx="2"/><rect x="21" y="14" width="19" height="12" rx="2"/></svg></div><span>${l}</span></div>`;
 const fillBars=root=>requestAnimationFrame(()=>setTimeout(()=>root.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.p*100+'%'),60));
 
@@ -1210,18 +1241,18 @@ $('#q').addEventListener('input',runSearch);
 $('#qclr').addEventListener('click',e=>{e.preventDefault();$('#q').value='';runSearch();$('#q').focus()});
 
 /* En direct — contrôle segmenté en verre avec indicateur qui glisse */
-const DT=[['live','Le live'],['pro','Professionnel'],['forma','Formation'],['all','Toutes les chaînes']];
+const DT=[['live','Live'],['pro','Pro'],['forma','Formation'],['all','Tout']];
 $('#dtabs').innerHTML='<span class="ind tint" id="segInd"></span>'+DT.map(([k,n])=>`<button role="tab" data-dt="${k}">${n}</button>`).join('');
 function moveSeg(){const b=$('#dtabs button.on'),ind=$('#segInd');if(!b)return;ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';
   const s=$('#dtabs');s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
 function direct(k){$$('#dtabs button').forEach(b=>{b.classList.toggle('on',b.dataset.dt===k);b.setAttribute('aria-selected',b.dataset.dt===k)});requestAnimationFrame(moveSeg);
   const ids={fav:favs,live:Object.keys(I).filter(i=>I[i].live),pro:PRO,forma:FORMA,all:[...PRO,...FORMA]}[k].filter(i=>I[i]);
-  const lab={fav:'Mes favoris',live:'<span class="livedot"></span>Multi-live',pro:'Multi-professionnel',forma:'Multi-formation',all:'Multi-chaîne'}[k];
+  const lab={fav:'Mes favoris',live:'Multi-live',pro:'Multi-professionnel',forma:'Multi-formation',all:'Multi-chaîne'}[k];
   $('#dbody').innerHTML=ids.length?`<div class="list">${multi(lab)}${ids.map(li).join('')}</div>`:`<p class="empty">Ajoute des programmes avec ★ Favoris pour les retrouver ici.</p>`;
   fillBars($('#dbody'))}
 
 /* App & Skills */
-$('#apps').innerHTML=APPS.map(([n,cat,m,c,fg],i)=>`<div class="app2" style="--c:${c};animation-delay:${i*.05}s"><span class="mono" style="background:${c};color:${fg}">${esc(m)}</span><b>${esc(n)}</b><small>${esc(cat)}</small></div>`).join('');
+$('#apps').innerHTML=APPS.map(([n,cat,m,c,fg],i)=>`<div class="app2" style="--c:${c};animation-delay:${i*.05}s"><b>${esc(n)}</b><small>${esc(cat)}</small></div>`).join('');
 $('#topList').innerHTML=TOP.map(([id,t,links,x,tools],i)=>`<button class="tli" data-item="${id}" style="animation-delay:${i*.06}s"><span class="tln">${i+1}</span><span class="tlt"><b>${esc(t)}</b><small>${links.length?links.map(k=>esc(SHORT[k]||I[k].t)).join(' · '):esc(tools)}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7"/></svg></button>`).join('');
 $('#langList').innerHTML=LANGS.map(([n,v,l],i)=>`<div class="lang" style="animation-delay:${i*.07}s"><span class="lv">${v}</span><b>${esc(n)}</b><small>${esc(l)}</small></div>`).join('');
 $('#softList').innerHTML=SOFT.map(([n,c],i)=>`<div class="genre" style="--c:${c};animation-delay:${i*.06}s"><span>${esc(n)}</span></div>`).join('');
