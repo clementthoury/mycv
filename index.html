@@ -476,7 +476,7 @@ nav{right:87px!important}
 .sheet .in{background:#1c1c1e!important;border-radius:38px 38px 0 0!important;left:0!important;right:0!important;bottom:0!important}
 .pcover{position:relative;height:clamp(330px,46vh,420px);background:var(--g);border-radius:38px 38px 0 0;overflow:hidden;display:flex;align-items:flex-end;padding:0 22px 18px}
 .device .pcover{height:390px}
-.pcover{background-position:32% 22%!important}
+.pcover{background-position:var(--pos,32% 22%)!important}
 .pcover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#1c1c1e00 55%,#1c1c1ecc 85%,#1c1c1e)}
 .pbtns{position:absolute;top:18px;right:16px;display:flex;gap:10px;z-index:2}
 .pbtns .gb{width:44px;height:44px;color:#fff}
@@ -713,7 +713,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab.jpg',master:'master.jpg',formagora:'formagora.jpg',reserve:'reserve.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora.jpg',reserve:'reserve.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -1053,7 +1053,7 @@ const G={
   steel:'linear-gradient(135deg,#8aa0b8,#26303d)',sun:'linear-gradient(135deg,#ffd23f,#c2410c)'};
 
 const I={
- jaab:{cat:'pro',t:'Alternant Jaab Conseil',s:'En alternance chez Jaab Conseil, agence de publicité',d:'En cours',m:['En cours','Agence de publicité'],g:'linear-gradient(135deg,#ff0a54,#16060c 75%)',p:.25,live:1,
+ jaab:{cat:'pro',pos:'93% 50%',t:'Alternant Jaab Conseil',s:'En alternance chez Jaab Conseil, agence de publicité',d:'En cours',m:['En cours','Agence de publicité'],g:'linear-gradient(135deg,#ff0a54,#16060c 75%)',p:.25,live:1,
   x:'En parallèle de son Master Stratégie communication et média, Clément est en alternance chez Jaab Conseil, une agence de publicité.',a:'Jaab Conseil'},
  formagora:{cat:'pro',t:'Alternant Formagora',s:'En alternance chez Formagora',d:'Émission de 2024',m:['Émission','2024','12 mois'],g:G.pink,p:1,
   x:'Pour son bachelor en Webmarketing, Clément a la chance d’intégrer Formagora. Il se développe sur le SEO, le No Code et sur WordPress pour créer une plateforme IA. Il s’occupe du site internet et du développement sur le marché de la start-up…',a:'Formagora, Vincent Faurie'},
@@ -1303,7 +1303,7 @@ function openItem(id){const o=I[id];if(!o)return;const same=Object.keys(I).filte
   const cat={pro:'Expérience pro',forma:'Formation',projet:'Projet',skill:'Compétence'}[o.cat]||'';
   const ic={play:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>'};
   $('#sheetIn').innerHTML=`<span class="grab"></span>
-  <div class="pcover${o.doc?' doc':''}" style="--g:${o.g}">
+  <div class="pcover${o.doc?' doc':''}" style="--g:${o.g}${o.pos?`;--pos:${o.pos}`:''}">
     <div class="pbtns"><button class="gb glass" id="xs" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h2 class="ptitle2">${esc(o.t)}</h2>
   </div>
