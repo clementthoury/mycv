@@ -566,6 +566,9 @@ nav{right:87px!important}
 .li strong{font-size:15.5px;font-weight:500;line-height:1.28;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .li small{display:block;font-size:13.5px;margin-top:3px}
 .li .bar{height:4px}
+/* ——— Portrait ——— */
+.idc .iperson{left:-13%;height:90%;-webkit-mask:linear-gradient(to left,transparent 1%,#000 22%);mask:linear-gradient(to left,transparent 1%,#000 22%)}
+.poster .pphoto{right:0;height:84%!important} .pdeja{left:5%!important;right:auto!important;bottom:23%!important;text-align:left!important;font-size:14.5px!important}
 </style>
 </head>
 <body>
@@ -664,7 +667,7 @@ nav{right:87px!important}
   <div class="body">
     <div class="fcard idc" role="img" aria-label="Clément Thoury">
       <span class="ibg"></span><span class="iwhite"></span><span class="icorner"></span>
-      <img class="iperson" src="img/portrait.webp" alt="">
+      <img class="iperson" src="img/portrait-clement.webp" alt="">
       <div class="iname"><b>Clément Thoury</b></div>
       <span class="itag">MY CV+</span>
     </div>
@@ -1214,7 +1217,7 @@ const SLIDES=[{idc:1,go:'fiche'},
  {go:'recruteur',key:'vie',g:'linear-gradient(135deg,#1b1b22,#3a0a1e 60%,#ff0a54)',k:'Avant-première',f:'Prochainement',t:'VIE à New York'},
  {item:'reserve',k:'Série',f:'Réserviste',t:'Armée de l’Air'}];
 $('#hcar').innerHTML=SLIDES.map((o,i)=>{const it=o.item?I[o.item]:null,attr=o.item?`data-item="${o.item}"`:`data-go="${o.go}"`;
- if(o.idc)return `<div class="slide poster" data-go="fiche" role="button" tabindex="0" aria-label="Voir ma fiche : Clément Thoury, à la recherche d’un VIE à New York"><img class="pphoto" src="img/portrait.webp" alt=""><span class="pbo">box·office</span><div class="pname"><b>Clément</b><b>Thoury</b><span>À la recherche d’un VIE<br>à New York</span></div><span class="pdeja">Déjà sur <span class="plogo"><i>my</i>CV+</span></span><span class="ptag">MY CV+</span></div>`;
+ if(o.idc)return `<div class="slide poster" data-go="fiche" role="button" tabindex="0" aria-label="Voir ma fiche : Clément Thoury, à la recherche d’un VIE à New York"><img class="pphoto" src="img/portrait-clement.webp" alt=""><span class="pbo">box·office</span><div class="pname"><b>Clément</b><b>Thoury</b><span>À la recherche d’un VIE<br>à New York</span></div><span class="pdeja">Déjà sur <span class="plogo"><i>my</i>CV+</span></span><span class="ptag">MY CV+</span></div>`;
  return o.img?`<div class="slide img" ${attr} role="button" tabindex="0" aria-label="Voir ma fiche"><img src="${o.img}" alt="${esc(o.alt)}"></div>`
  :`<div class="slide" ${attr} role="button" tabindex="0" style="--g:${o.key&&IMAGES[o.key]?`url('img/${IMAGES[o.key]}') center/cover no-repeat, #111`:(o.g||it.g)}"><span class="kick">${esc(o.k)}</span><div class="stitle"><em>${esc(o.f)}</em><b class="disp">${esc(o.t)}</b></div><span class="wm"><i>my</i>CV+</span><button class="gb glass mute" data-mute aria-label="Activer le son"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="m3 3 18 18" stroke="currentColor" stroke-width="2.2"/></svg></button></div>`}).join('');
 $('#hdots').innerHTML=SLIDES.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
