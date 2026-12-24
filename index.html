@@ -477,7 +477,7 @@ nav{right:87px!important}
 .pcover{position:relative;height:clamp(330px,46vh,420px);background:var(--g);border-radius:38px 38px 0 0;overflow:hidden;display:flex;align-items:flex-end;padding:0 22px 18px}
 .device .pcover{height:390px}
 .pcover{background-position:var(--pos,32% 22%)!important}
-.pcover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#1c1c1e00 55%,#1c1c1ecc 85%,#1c1c1e)}
+.pcover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 64%,#1c1c1e80 82%,#1c1c1e)}
 .pbtns{position:absolute;top:18px;right:16px;display:flex;gap:10px;z-index:2}
 .pbtns .gb{width:44px;height:44px;color:#fff}
 .ptitle2{position:relative;z-index:1;margin:0;max-width:78%;font:400 40px/.92 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:#fff;letter-spacing:-.5px;text-shadow:0 4px 30px #0008;text-wrap:balance;animation:rise .6s .15s both}
@@ -571,8 +571,8 @@ nav{right:87px!important}
 .poster .pphoto{right:0;height:84%!important} .pdeja{left:5%!important;right:auto!important;bottom:23%!important;text-align:left!important;font-size:14.5px!important}
 #fiche .fcta{margin-top:20px}
 /* Photo de groupe : toute la largeur visible, fondue vers le bas */
-.device .pcover.wide,.pcover.wide{height:auto;aspect-ratio:1.13;background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
-.pcover.wide::after{background:linear-gradient(180deg,transparent 42%,#1c1c1e99 66%,#1c1c1e 83%)}
+.device .pcover.wide,.pcover.wide{height:auto;aspect-ratio:var(--ar,1.2);background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
+.pcover.wide::after{background:linear-gradient(180deg,transparent 64%,#1c1c1e8c 78%,#1c1c1e 89%)}
 </style>
 </head>
 <body>
@@ -716,7 +716,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade-50ans.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -1064,7 +1064,7 @@ const I={
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
  marguerite:{cat:'pro',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
   x:'Pour sa 2e année de BTS communication, Clément souhaite faire une alternance afin de perfectionner ses connaissances. L’association Marguerite d’Anjou lui offre alors l’opportunité d’être chargé de communication…',a:'Marguerite d’Anjou, François Marescaux'},
- esplanade:{cat:'pro',t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
+ esplanade:{cat:'pro',wide:'esplanade-50ans-large.jpg',ar:.98,t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
   x:'Pour sa 1re année de BTS communication, Clément doit trouver un stage. Il saisit l’opportunité de travailler pour l’association L’Esplanade 49 à Angers, afin d’organiser un événement pour leur 50e anniversaire…',a:'L’Esplanade 49, Blandine Hay'},
  mbda:{cat:'pro',t:'Alternant MBDA',s:'En alternance chez MBDA',d:'Édition 2020-2022',m:['Édition','2020-2022','2 ans'],g:G.slate,p:1,
   x:'En 2020, après son bac, Clément est embauché chez MBDA comme alternant contrôleur qualité. Son alternance dure 2 ans, dans le cadre de ses études de génie mécanique et productique, avant de se réorienter vers la communication…',a:'MBDA, Guillaume Kerdoncuff'},
@@ -1306,7 +1306,7 @@ function openItem(id){const o=I[id];if(!o)return;const same=Object.keys(I).filte
   const cat={pro:'Expérience pro',forma:'Formation',projet:'Projet',skill:'Compétence'}[o.cat]||'';
   const ic={play:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>'};
   $('#sheetIn').innerHTML=`<span class="grab"></span>
-  <div class="pcover${o.doc?' doc':''}${o.wide?' wide':''}" style="--g:${o.wide?`url('img/${o.wide}')`:o.g}">
+  <div class="pcover${o.doc?' doc':''}${o.wide?' wide':''}" style="--g:${o.wide?`url('img/${o.wide}');--ar:${o.ar||1.2}`:o.g}">
     <div class="pbtns"><button class="gb glass" id="xs" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h2 class="ptitle2">${esc(o.t)}</h2>
   </div>
