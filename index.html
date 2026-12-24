@@ -581,6 +581,8 @@ nav{right:87px!important}
 .aff{flex:none;width:168px;aspect-ratio:2/3;border-radius:4px;overflow:hidden;position:relative;scroll-snap-align:start;background:#0b0b0d;animation:rise .5s both}
 .aff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aff b{position:absolute;left:0;right:0;bottom:20px;text-align:center;font:500 17px/1 "Cormorant Garamond",Georgia,serif;text-transform:uppercase;color:#f4efe6;letter-spacing:.16em;text-indent:.16em}
+.psite{display:flex;align-items:center;gap:10px;margin:16px 22px 14px;padding:13px 16px;border-radius:12px;background:#2a2a2d;color:#fff;text-decoration:none;font-size:16px;font-weight:600}
+.psite em{margin-left:auto;font-style:normal;font-weight:400;font-size:15px;color:#a5a5ab}.psite svg{flex:none;color:#a5a5ab}.psite:active{background:#38383c}
 </style>
 </head>
 <body>
@@ -1030,7 +1032,9 @@ const EN={
  "Téléchargement du CV…": "Downloading CV…",
  "Pro": "Work",
  "Tout": "All",
- "Voir mon LinkedIn": "See my LinkedIn"
+ "Voir mon LinkedIn": "See my LinkedIn",
+ "En parallèle de son Master Stratégie communication et média, Clément est en alternance chez Jaab Conseil, une agence de publicité. Il gère des campagnes sur Google Ads, Meta Ads et d’autres régies, suit les budgets des clients et réalise leurs reportings. Côté data, il participe à l’internalisation des outils de l’agence : Data Studio et Funnel ont été remplacés par des outils SaaS maison, avec des tableaux de bord alimentés par BigQuery et des automatisations n8n.": "Alongside his Master’s in Communication & Media Strategy, Clément is on a work-study contract at Jaab Conseil, an advertising agency. He runs campaigns on Google Ads, Meta Ads and other ad platforms, tracks client budgets and produces client reports. On the data side, he is helping bring the agency’s tools in-house: Data Studio and Funnel have been replaced by custom-built SaaS tools, with dashboards powered by BigQuery and n8n automations.",
+ "Voir le site": "Visit website"
 };
 let lang='fr';
 {
@@ -1061,9 +1065,9 @@ const G={
 
 const I={
  jaab:{cat:'pro',wide:'jaab-equipe-large.jpg',t:'Alternant Jaab Conseil',s:'En alternance chez Jaab Conseil, agence de publicité',d:'En cours',m:['En cours','Agence de publicité'],g:'linear-gradient(135deg,#ff0a54,#16060c 75%)',p:.25,live:1,
-  x:'En parallèle de son Master Stratégie communication et média, Clément est en alternance chez Jaab Conseil, une agence de publicité.',a:'Jaab Conseil'},
+  x:'En parallèle de son Master Stratégie communication et média, Clément est en alternance chez Jaab Conseil, une agence de publicité. Il gère des campagnes sur Google Ads, Meta Ads et d’autres régies, suit les budgets des clients et réalise leurs reportings. Côté data, il participe à l’internalisation des outils de l’agence : Data Studio et Funnel ont été remplacés par des outils SaaS maison, avec des tableaux de bord alimentés par BigQuery et des automatisations n8n.',a:'Jaab Conseil',site:'jaab.co'},
  formagora:{cat:'pro',wide:'formagora-equipe-large.jpg',t:'Alternant Formagora',s:'En alternance chez Formagora',d:'Émission de 2024',m:['Émission','2024','12 mois'],g:G.pink,p:1,
-  x:'Pour son bachelor en Webmarketing, Clément a la chance d’intégrer Formagora. Il se développe sur le SEO, le No Code et sur WordPress pour créer une plateforme IA. Il s’occupe du site internet et du développement sur le marché de la start-up…',a:'Formagora, Vincent Faurie'},
+  x:'Pour son bachelor en Webmarketing, Clément a la chance d’intégrer Formagora. Il se développe sur le SEO, le No Code et sur WordPress pour créer une plateforme IA. Il s’occupe du site internet et du développement sur le marché de la start-up…',a:'Formagora, Vincent Faurie',site:'www.formagora.fr'},
  reserve:{cat:'pro',wide:'reserve-defile.jpg',t:'Réserviste Armée de l’Air',s:'Réserviste dans l’Armée de l’Air',d:'À découvrir',m:['Série de Clément','Depuis 2019'],g:G.steel,p:.8,live:1,
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
  marguerite:{cat:'pro',clair:1,wide:'marguerite-logo-large.jpg',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
@@ -1314,6 +1318,7 @@ function openItem(id){const o=I[id];if(!o)return;const same=Object.keys(I).filte
    <button data-act="share"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1"/></svg></span>Partager</button>
   </div>
   <p class="pdesc">${esc(o.x)}</p>
+  ${o.site?`<a class="psite" href="https://${o.site}/" target="_blank" rel="noopener"><span>Voir le site</span><em>${o.site.replace('www.','')}</em><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}
   <p class="pcred">De : Clément Thoury${o.a?`<br>Avec : ${esc(o.a)}`:''}<br>Pays : France</p>
   <p class="prate">P. <span class="st">★★★★<em>★</em></span> &nbsp; S. <span class="st">★★★★<i>★</i></span></p>
   ${o.vids?`<h4>Les films</h4><div class="vids">${o.vids.map(([f,l])=>`<figure class="vid">${vplayer(f)}<figcaption>${esc(l)}</figcaption></figure>`).join('')}</div>`:''}
