@@ -576,6 +576,13 @@ nav{right:87px!important}
 /* Logo ou image claire : image entière en haut, titre dessous sur fond sombre */
 .device .pcover.clair,.pcover.clair{height:auto;aspect-ratio:1.08;background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
 .pcover.clair::after{background:linear-gradient(180deg,transparent 47%,#1c1c1e 60%)}
+/* ——— Loisirs : genres en tuiles plates, sans icône ni halo ——— */
+.row.mgen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin-right:0;padding-right:0}
+.row.mgen:has(> :nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg{width:auto;height:76px;border-radius:5px;background:#242426;box-shadow:none;padding:8px;align-items:center;justify-content:center;text-align:center}
+.mg::after,.mg>span,.mg>.live{display:none}
+.mg b{font:900 italic 16px/1.1 Archivo,sans-serif;letter-spacing:0}
+.row.mgen:has(> :nth-child(5)) .mg b{font-size:14px}
 </style>
 </head>
 <body>
