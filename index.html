@@ -570,6 +570,9 @@ nav{right:87px!important}
 .idc .iperson{left:-13%;height:90%;-webkit-mask:linear-gradient(to left,transparent 1%,#000 22%);mask:linear-gradient(to left,transparent 1%,#000 22%)}
 .poster .pphoto{right:0;height:84%!important} .pdeja{left:5%!important;right:auto!important;bottom:23%!important;text-align:left!important;font-size:14.5px!important}
 #fiche .fcta{margin-top:20px}
+/* Photo de groupe : toute la largeur visible, fondue vers le bas */
+.device .pcover.wide,.pcover.wide{height:auto;aspect-ratio:1.13;background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
+.pcover.wide::after{background:linear-gradient(180deg,transparent 42%,#1c1c1e99 66%,#1c1c1e 83%)}
 </style>
 </head>
 <body>
@@ -1053,7 +1056,7 @@ const G={
   steel:'linear-gradient(135deg,#8aa0b8,#26303d)',sun:'linear-gradient(135deg,#ffd23f,#c2410c)'};
 
 const I={
- jaab:{cat:'pro',pos:'93% 50%',t:'Alternant Jaab Conseil',s:'En alternance chez Jaab Conseil, agence de publicité',d:'En cours',m:['En cours','Agence de publicité'],g:'linear-gradient(135deg,#ff0a54,#16060c 75%)',p:.25,live:1,
+ jaab:{cat:'pro',wide:'jaab-equipe-large.jpg',t:'Alternant Jaab Conseil',s:'En alternance chez Jaab Conseil, agence de publicité',d:'En cours',m:['En cours','Agence de publicité'],g:'linear-gradient(135deg,#ff0a54,#16060c 75%)',p:.25,live:1,
   x:'En parallèle de son Master Stratégie communication et média, Clément est en alternance chez Jaab Conseil, une agence de publicité.',a:'Jaab Conseil'},
  formagora:{cat:'pro',t:'Alternant Formagora',s:'En alternance chez Formagora',d:'Émission de 2024',m:['Émission','2024','12 mois'],g:G.pink,p:1,
   x:'Pour son bachelor en Webmarketing, Clément a la chance d’intégrer Formagora. Il se développe sur le SEO, le No Code et sur WordPress pour créer une plateforme IA. Il s’occupe du site internet et du développement sur le marché de la start-up…',a:'Formagora, Vincent Faurie'},
@@ -1303,7 +1306,7 @@ function openItem(id){const o=I[id];if(!o)return;const same=Object.keys(I).filte
   const cat={pro:'Expérience pro',forma:'Formation',projet:'Projet',skill:'Compétence'}[o.cat]||'';
   const ic={play:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>'};
   $('#sheetIn').innerHTML=`<span class="grab"></span>
-  <div class="pcover${o.doc?' doc':''}" style="--g:${o.g}${o.pos?`;--pos:${o.pos}`:''}">
+  <div class="pcover${o.doc?' doc':''}${o.wide?' wide':''}" style="--g:${o.wide?`url('img/${o.wide}')`:o.g}">
     <div class="pbtns"><button class="gb glass" id="xs" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h2 class="ptitle2">${esc(o.t)}</h2>
   </div>
