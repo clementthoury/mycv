@@ -573,6 +573,9 @@ nav{right:87px!important}
 /* Photo de groupe : toute la largeur visible, fondue vers le bas */
 .device .pcover.wide,.pcover.wide{height:auto;aspect-ratio:var(--ar,1.2);background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
 .pcover.wide::after{background:linear-gradient(180deg,transparent 64%,#1c1c1e8c 78%,#1c1c1e 89%)}
+/* Logo ou image claire : image entière en haut, titre dessous sur fond sombre */
+.device .pcover.clair,.pcover.clair{height:auto;aspect-ratio:1.08;background-size:100% auto!important;background-position:top!important;background-repeat:no-repeat!important;background-color:#1c1c1e!important}
+.pcover.clair::after{background:linear-gradient(180deg,transparent 47%,#1c1c1e 60%)}
 </style>
 </head>
 <body>
@@ -716,7 +719,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade-50ans.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -1064,7 +1067,7 @@ const I={
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
  marguerite:{cat:'pro',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
   x:'Pour sa 2e année de BTS communication, Clément souhaite faire une alternance afin de perfectionner ses connaissances. L’association Marguerite d’Anjou lui offre alors l’opportunité d’être chargé de communication…',a:'Marguerite d’Anjou, François Marescaux'},
- esplanade:{cat:'pro',wide:'esplanade-50ans-large.jpg',ar:.98,t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
+ esplanade:{cat:'pro',clair:1,t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
   x:'Pour sa 1re année de BTS communication, Clément doit trouver un stage. Il saisit l’opportunité de travailler pour l’association L’Esplanade 49 à Angers, afin d’organiser un événement pour leur 50e anniversaire…',a:'L’Esplanade 49, Blandine Hay'},
  mbda:{cat:'pro',t:'Alternant MBDA',s:'En alternance chez MBDA',d:'Édition 2020-2022',m:['Édition','2020-2022','2 ans'],g:G.slate,p:1,
   x:'En 2020, après son bac, Clément est embauché chez MBDA comme alternant contrôleur qualité. Son alternance dure 2 ans, dans le cadre de ses études de génie mécanique et productique, avant de se réorienter vers la communication…',a:'MBDA, Guillaume Kerdoncuff'},
@@ -1080,15 +1083,15 @@ const I={
  seashepherd:{cat:'projet',t:'Sea Shepherd — Le Gouf de Capbreton',s:'Compétition Grande Cause 2026 pour Sea Shepherd France',d:'Mai 2026',m:['Compétition','2026','Projet étudiant'],g:"url('img/pj/ss_cover.jpg') center/cover no-repeat, #111",p:1,cta:'Découvrir',
   gal:['ss_p1.jpg','ss_p2.jpg','ss_m2.jpg','ss_m3.jpg','ss_story.jpg','ss_event.jpg','ss_game.jpg','ss_site.jpg'],
   x:'Compétition Grande Cause 2026, Sup de Pub Bordeaux × Sea Shepherd France (projet étudiant). Avec L’Agence 50 %, Clément et son équipe font du Gouf de Capbreton, canyon sous-marin partagé avec l’Espagne, une contradiction nationale : l’Espagne protège mieux que la France un écosystème que les deux pays partagent. Le concept pousse ce « miroir espagnol » jusqu’à l’absurde : affiches parodiques, film d’animation de 45 s signé « Sous l’eau aussi, certains préfèrent changer de pays. », activation itinérante dans 7 villes de la côte et jeu mobile Gouf Runner.',a:'L’Agence 50 % (Groupe 10)'},
- master:{cat:'forma',proj:'masterp',t:'Master Stratégie communication & média',s:'Étudiant en Master Stratégie communication et média',d:'En cours',m:['En cours','Master'],g:'linear-gradient(135deg,#6c3cff,#0b0b2a 75%)',p:.2,live:1,
+ master:{cat:'forma',clair:1,proj:'masterp',t:'Master Stratégie communication & média',s:'Étudiant en Master Stratégie communication et média',d:'En cours',m:['En cours','Master'],g:'linear-gradient(135deg,#6c3cff,#0b0b2a 75%)',p:.2,live:1,
   x:'Après son Bachelor Webmarketing & Social media, Clément poursuit en Master Stratégie communication et média à Sup de Pub, en alternance chez Jaab Conseil.',a:'Sup de Pub'},
- mds:{cat:'forma',t:'Bachelor Webmarketing & Social media',s:'Bachelor webmarketing et social media',d:'Édition 2024-2025',m:['Édition','2024-2025'],g:G.teal,p:1,proj:'bachelor',
+ mds:{cat:'forma',clair:1,t:'Bachelor Webmarketing & Social media',s:'Bachelor webmarketing et social media',d:'Édition 2024-2025',m:['Édition','2024-2025'],g:G.teal,p:1,proj:'bachelor',
   x:'À la suite de son BTS, Clément poursuit sa formation dans la communication et renforce ses compétences en digital et en marketing en entamant un Bachelor Web, marketing et Social médias.',a:'My Digital School, Gilles Huart'},
- espl:{cat:'forma',t:'BTS Communication ESPL',s:'BTS Communication ESPL',d:'Émission de 2024',m:['Émission','2022-2024'],g:G.amber,p:1,proj:'bts',
+ espl:{cat:'forma',clair:1,t:'BTS Communication ESPL',s:'BTS Communication ESPL',d:'Émission de 2024',m:['Émission','2022-2024'],g:G.amber,p:1,proj:'bts',
   x:'Après deux ans d’ingénierie, Clément découvre une nouvelle passion pour la communication. Il choisit en 2022 de se réorienter en BTS communication pour commencer un cursus complet dans le domaine…',a:'ESPL, Fabrice Angeliaume'},
- univ:{cat:'forma',t:'DUT Génie Mécanique et Productique',s:'DUT Génie Mécanique Productique Université d’Angers',d:'Épisode de 2022',m:['Épisode','2020-2022'],g:G.blue,p:1,
+ univ:{cat:'forma',clair:1,t:'DUT Génie Mécanique et Productique',s:'DUT Génie Mécanique Productique Université d’Angers',d:'Épisode de 2022',m:['Épisode','2020-2022'],g:G.blue,p:1,
   x:'Passionné par l’automobile, Clément choisit un DUT génie mécanique et productique pour combiner le métier d’ingénieur et sa passion. Il intègre en septembre 2020 le DUT au sein des Arts et Métiers d’Angers…',a:'Université d’Angers'},
- lycee:{cat:'forma',t:'Bac Scientifique',s:'Bac Scientifique lycée Jacques Cœur Bourges',d:'Série de 2020',m:['Série','2018-2020'],g:G.sun,p:1,
+ lycee:{cat:'forma',clair:1,t:'Bac Scientifique',s:'Bac Scientifique lycée Jacques Cœur Bourges',d:'Série de 2020',m:['Série','2018-2020'],g:G.sun,p:1,
   x:'Dès 2018, Clément s’oriente vers un baccalauréat scientifique pour approfondir les métiers de la recherche. Il l’obtient avec succès en 2020, après une année marquée par le COVID-19…',a:'Lycée Jacques Cœur'},
  fdj:{cat:'projet',doc:1,t:'L’Agora des Asso’s — FDJ Évènement',s:'My Digital Project : L’Agora des associations',d:'2024-2025',m:['My Digital Project','2024-2025','Bachelor'],g:"url('img/pj/agora_cover.jpg') center/cover no-repeat, #fff",p:1,cta:'Découvrir',
   gal:['agora_p1.jpg','agora_p39.jpg'],
@@ -1306,7 +1309,7 @@ function openItem(id){const o=I[id];if(!o)return;const same=Object.keys(I).filte
   const cat={pro:'Expérience pro',forma:'Formation',projet:'Projet',skill:'Compétence'}[o.cat]||'';
   const ic={play:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></svg>'};
   $('#sheetIn').innerHTML=`<span class="grab"></span>
-  <div class="pcover${o.doc?' doc':''}${o.wide?' wide':''}" style="--g:${o.wide?`url('img/${o.wide}');--ar:${o.ar||1.2}`:o.g}">
+  <div class="pcover${o.doc?' doc':''}${o.wide?' wide':''}${o.clair?' clair':''}" style="--g:${o.wide?`url('img/${o.wide}');--ar:${o.ar||1.2}`:o.g}">
     <div class="pbtns"><button class="gb glass" id="xs" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h2 class="ptitle2">${esc(o.t)}</h2>
   </div>
