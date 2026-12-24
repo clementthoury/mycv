@@ -724,7 +724,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite-logo.jpg',esplanade:'esplanade-logo.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite-logo.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -776,8 +776,6 @@ const EN={
  "Alternant Association Marguerite d’Anjou": "Work-study at Association Marguerite d’Anjou",
  "En alternance chez Association Marguerite d’Anjou": "Work-study at Association Marguerite d’Anjou",
  "Émission de 2023": "2023 show",
- "Stage Association L’Esplanade 49": "Internship at Association L’Esplanade 49",
- "En stage à l’Esplanade 49": "Internship at L’Esplanade 49",
  "Épisode de 2022": "2022 episode",
  "Alternant MBDA": "Work-study at MBDA",
  "En alternance chez MBDA": "Work-study at MBDA",
@@ -958,8 +956,6 @@ const EN={
  "Avec : Marguerite d’Anjou, François Marescaux": "With: Marguerite d’Anjou, François Marescaux",
  "Épisode": "Episode",
  "2 mois": "2 months",
- "Pour sa 1re année de BTS communication, Clément doit trouver un stage. Il saisit l’opportunité de travailler pour l’association L’Esplanade 49 à Angers, afin d’organiser un événement pour leur 50e anniversaire…": "For the first year of his BTS in communication, Clément had to find an internship. He took the opportunity to work for the association L’Esplanade 49 in Angers, organising an event for its 50th anniversary…",
- "Avec : L’Esplanade 49, Blandine Hay": "With: L’Esplanade 49, Blandine Hay",
  "Édition": "Edition",
  "2 ans": "2 years",
  "En 2020, après son bac, Clément est embauché chez MBDA comme alternant contrôleur qualité. Son alternance dure 2 ans, dans le cadre de ses études de génie mécanique et productique, avant de se réorienter vers la communication…": "In 2020, after his baccalauréat, Clément was hired by MBDA as a work-study quality inspector. The contract lasted 2 years, as part of his studies in mechanical and production engineering, before he moved into communication…",
@@ -1072,8 +1068,6 @@ const I={
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
  marguerite:{cat:'pro',clair:1,wide:'marguerite-logo-large.jpg',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
   x:'Pour sa 2e année de BTS communication, Clément souhaite faire une alternance afin de perfectionner ses connaissances. L’association Marguerite d’Anjou lui offre alors l’opportunité d’être chargé de communication…',a:'Marguerite d’Anjou, François Marescaux'},
- esplanade:{cat:'pro',clair:1,wide:'esplanade-logo-large.jpg',t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
-  x:'Pour sa 1re année de BTS communication, Clément doit trouver un stage. Il saisit l’opportunité de travailler pour l’association L’Esplanade 49 à Angers, afin d’organiser un événement pour leur 50e anniversaire…',a:'L’Esplanade 49, Blandine Hay'},
  mbda:{cat:'pro',t:'Alternant MBDA',s:'En alternance chez MBDA',d:'Édition 2020-2022',m:['Édition','2020-2022','2 ans'],g:G.slate,p:1,
   x:'En 2020, après son bac, Clément est embauché chez MBDA comme alternant contrôleur qualité. Son alternance dure 2 ans, dans le cadre de ses études de génie mécanique et productique, avant de se réorienter vers la communication…',a:'MBDA, Guillaume Kerdoncuff'},
  otacos:{cat:'projet',doc:1,vids:[['ot_long','Film — La salle de sport (version longue, 30 s)'],['ot_court','Film — La salle de sport (version courte, 15 s)']],t:'O’Tacos — L’anti-âge du fast-food',s:'Recommandation pour O’Tacos avec l’agence Cremy',d:'Master',m:['Recommandation','Agence Cremy','Master'],g:"url('img/pj/ot_tacos.jpg') center/cover no-repeat, #f2f2f2",p:1,cta:'Découvrir',
@@ -1162,13 +1156,13 @@ const ART={
   <path d="M${cx-62} 192H${cx+62}M${cx-62} 186V198M${cx+62} 186V198" stroke="#9fd0ff" stroke-width="1.4"/><text x="${cx}" y="186" text-anchor="middle" font-family="monospace" font-size="11" fill="#9fd0ff">Ø 124 ±0.02</text>
   <g stroke="#e8f4ff" stroke-width="2" fill="none" transform="translate(36 40)"><path d="M0 0H86V12H24V120H0Z"/><path d="M40 12V44H30V12"/><path d="M8 20H18M8 34H18M8 48H18M8 62H18M8 76H18M8 90H18"/></g>`)}
 };
-for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee','marguerite','esplanade'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
+for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee','marguerite'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
 for(const k in I){if(I[k].cat==='projet'&&String(I[k].g).includes('url('))I[k].art=1}
 for(const k of []){I[k].g=`url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(ART[k]())}') center/cover no-repeat, #111`;I[k].art=1}
 }
 
 const DA=["radial-gradient(circle at 80% 15%,#ff0a5466,transparent 55%),linear-gradient(135deg,#d43a50,#3a0a14)", "radial-gradient(circle at 80% 20%,#3ddc8455,transparent 55%),linear-gradient(135deg,#0f3d26,#05140c)", "radial-gradient(circle at 20% 85%,#14b8c466,transparent 55%),linear-gradient(135deg,#0f3d47,#061418)", "radial-gradient(circle at 75% 25%,#ffb02e55,transparent 50%),linear-gradient(135deg,#5a3a0e,#160d04)", "radial-gradient(circle at 80% 80%,#2f6bff66,transparent 55%),linear-gradient(135deg,#132a5e,#060b1c)", "radial-gradient(circle at 85% 80%,#d43a5088,transparent 55%),linear-gradient(135deg,#3a3a3e,#151517)"];
-const PRO=['jaab','formagora','reserve','marguerite','esplanade','mbda'],FORMA=['master','mds','espl','univ','lycee'];
+const PRO=['jaab','formagora','reserve','marguerite','mbda'],FORMA=['master','mds','espl','univ','lycee'];
 const PROJ={masterp:{t:'Master Stratégie communication & média',ids:['otacos','seashepherd','reeb','kitpresse']},bachelor:{t:'Bachelor Webmarketing & Social media',ids:['fdj','passionfoot','fruggies']},bts:{t:'Brevet Technicien Supérieur',ids:['aides','video','puffys','print']}};
 const SKILLS=[['Anglais','B1',.6,DA[4]],['Espagnol','A2',.4,DA[3]],['Travail en équipe','',.9,DA[2]],['Adaptation','',.85,DA[1]]];
 const TOP=[
