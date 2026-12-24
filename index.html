@@ -724,7 +724,7 @@ nav{right:87px!important}
 <script>
 {
 /* ——— À compléter : tes images (mets le fichier dans le dossier img/ et écris son nom ici) ——— */
-const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
+const IMAGES={masterSlide:'master-slide.jpg',vie:'vie.jpg',jaab:'jaab-equipe.jpg',master:'master.jpg',formagora:'formagora-equipe.jpg',reserve:'reserve-rang.jpg',marguerite:'marguerite-logo.jpg',esplanade:'esplanade.jpg',mbda:'mbda.jpg',mds:'mds.jpg',espl:'espl.jpg',univ:'univ.jpg',lycee:'lycee.jpg',fdj:'',puffys:'',print:'',video:''};
 /* ——— Images des loisirs (fichier dans img/) ——— */
 const TILES={
  linkedin:'<span class="tl" style="background:#0a66c2"><svg viewBox="0 0 48 48" width="54" height="54"><rect width="48" height="48" rx="8" fill="#fff"/><path fill="#0a66c2" d="M11 19h6v19h-6zM14 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M21 19h5.8v2.6h.1c.8-1.5 2.8-3.1 5.7-3.1 6.1 0 7.2 4 7.2 9.2V38h-6v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38h-6z"/></svg></span>',
@@ -1070,7 +1070,7 @@ const I={
   x:'Pour son bachelor en Webmarketing, Clément a la chance d’intégrer Formagora. Il se développe sur le SEO, le No Code et sur WordPress pour créer une plateforme IA. Il s’occupe du site internet et du développement sur le marché de la start-up…',a:'Formagora, Vincent Faurie'},
  reserve:{cat:'pro',wide:'reserve-defile.jpg',t:'Réserviste Armée de l’Air',s:'Réserviste dans l’Armée de l’Air',d:'À découvrir',m:['Série de Clément','Depuis 2019'],g:G.steel,p:.8,live:1,
   x:'Clément Thoury est réserviste dans l’armée de l’air à Avord, dans le Cher, depuis 2019. Il fait partie de la garde nationale et y a appris le respect des supérieurs, l’écoute ainsi que le travail d’équipe.',a:'le Ministère des Armées'},
- marguerite:{cat:'pro',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
+ marguerite:{cat:'pro',clair:1,wide:'marguerite-logo-large.jpg',t:'Alternant Association Marguerite d’Anjou',s:'En alternance chez Association Marguerite d’Anjou',d:'Émission de 2023',m:['Émission','2023','9 mois'],g:G.violet,p:1,
   x:'Pour sa 2e année de BTS communication, Clément souhaite faire une alternance afin de perfectionner ses connaissances. L’association Marguerite d’Anjou lui offre alors l’opportunité d’être chargé de communication…',a:'Marguerite d’Anjou, François Marescaux'},
  esplanade:{cat:'pro',clair:1,t:'Stage Association L’Esplanade 49',s:'En stage à l’Esplanade 49',d:'Épisode de 2022',m:['Épisode','2022','2 mois'],g:G.red,p:1,
   x:'Pour sa 1re année de BTS communication, Clément doit trouver un stage. Il saisit l’opportunité de travailler pour l’association L’Esplanade 49 à Angers, afin d’organiser un événement pour leur 50e anniversaire…',a:'L’Esplanade 49, Blandine Hay'},
@@ -1162,7 +1162,7 @@ const ART={
   <path d="M${cx-62} 192H${cx+62}M${cx-62} 186V198M${cx+62} 186V198" stroke="#9fd0ff" stroke-width="1.4"/><text x="${cx}" y="186" text-anchor="middle" font-family="monospace" font-size="11" fill="#9fd0ff">Ø 124 ±0.02</text>
   <g stroke="#e8f4ff" stroke-width="2" fill="none" transform="translate(36 40)"><path d="M0 0H86V12H24V120H0Z"/><path d="M40 12V44H30V12"/><path d="M8 20H18M8 34H18M8 48H18M8 62H18M8 76H18M8 90H18"/></g>`)}
 };
-for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
+for(const k in IMAGES){if(IMAGES[k]&&I[k]){if(['fdj','sublim','master','mds','espl','univ','lycee'].includes(k))I[k].notitle=1;if(['master','mds','espl','univ','lycee','marguerite'].includes(k))I[k].logo=1;I[k].g=`url('img/${IMAGES[k]}') center/cover no-repeat, #111`;I[k].art=1}}
 for(const k in I){if(I[k].cat==='projet'&&String(I[k].g).includes('url('))I[k].art=1}
 for(const k of []){I[k].g=`url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(ART[k]())}') center/cover no-repeat, #111`;I[k].art=1}
 }
